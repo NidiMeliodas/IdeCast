@@ -68,7 +68,7 @@ IdeCast est une extension VS Code. Elle ouvre sur ton téléphone un deuxième V
 
 ## Installer
 
-1. Récupère le fichier `idecast-x.y.z.vsix`, ou crée-le (voir [Développer](#développer)).
+1. Télécharge le fichier `idecast-x.y.z.vsix` de la [dernière version](https://github.com/NidiMeliodas/IdeCast/releases/latest).
 2. Dans VS Code : Extensions, menu « … », « Installer à partir d'un VSIX », puis choisis ce fichier.
 3. Ouvre un projet, puis `Ctrl+Maj+P` et « IdeCast : Démarrer ». La première fois, IdeCast copie tes extensions et télécharge le serveur de VS Code.
 4. Si une page Tailscale s'ouvre, accepte le HTTPS.

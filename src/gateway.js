@@ -59,6 +59,7 @@ async function startGateway({ port, codeTunnel, dataDir, mediaDir, folder, proje
   const upstreamPort = await freePort();
   const upstreamToken = random();
   const bridgeKey = random();
+  const startId = random();
   const tokenFile = path.join(dataDir, 'connection-token');
   fs.writeFileSync(tokenFile, upstreamToken, { mode: 0o600 });
 
@@ -135,6 +136,10 @@ async function startGateway({ port, codeTunnel, dataDir, mediaDir, folder, proje
     if (file && req.method === 'GET') {
       res.writeHead(200, { 'Content-Type': file[1], 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' });
       return fs.createReadStream(path.join(mediaDir, file[0])).pipe(res);
+    }
+    if (url === '/idecast/start' && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+      return res.end(JSON.stringify(startId));
     }
     if (url === '/idecast/projects' && req.method === 'GET') {
       res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });

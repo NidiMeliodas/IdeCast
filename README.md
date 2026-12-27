@@ -24,7 +24,7 @@ IdeCast est une extension VS Code. Elle ouvre sur ton téléphone un deuxième V
 
 | Écran | Boutons |
 | --- | --- |
-| Fichiers | Projets, Fichiers, Rechercher, Git, Extensions, Changer de dossier |
+| Fichiers | Fichiers, Rechercher, Git, Extensions |
 | Code | Onglets, Ouvrir, Enregistrer, Annuler, Rétablir, Fermer, Commandes |
 | Claude | Conversations, Nouvelle, Onglets, Commandes |
 | Terminal | Échap, Tab, flèches, Ctrl+C, Maj+Tab, Nouveau |
@@ -33,7 +33,7 @@ IdeCast est une extension VS Code. Elle ouvre sur ton téléphone un deuxième V
 
 <p><img src="docs/projets.png" width="230" alt="La liste des projets"> <img src="docs/fichiers.png" width="230" alt="Les fichiers du projet ouvert"></p>
 
-« Projets » liste les dossiers de ton choix. Un appui suffit pour passer de l'un à l'autre, sans toucher au PC. IdeCast rouvre ensuite le dernier projet utilisé sur le téléphone.
+Le nom du projet ouvert est affiché sur tous les écrans. Touche-le pour passer à un autre projet, ou pour ajouter n'importe quel dossier du PC à la liste. IdeCast rouvre ensuite le dernier projet utilisé sur le téléphone.
 
 ### Claude Code, avec tes conversations
 
@@ -78,7 +78,7 @@ Ensuite, IdeCast démarre tout seul avec VS Code, sauf si tu l'as arrêté avec 
 
 ## Utiliser
 
-- **Changer de projet :** « Fichiers », puis « Projets ».
+- **Changer de projet :** touche le nom du projet, au-dessus des boutons.
 - **Reprendre une conversation :** « Claude », puis choisis-la dans la liste. Si elle est encore ouverte sur le PC, ferme-la d'abord là-bas : la suivre en direct des deux côtés n'est pas possible, et ses messages peuvent se mélanger.
 - **Couper l'accès aux appareils déjà connectés :** sur le PC, « IdeCast : Changer le code du téléphone ».
 

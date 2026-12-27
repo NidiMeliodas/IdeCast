@@ -28,6 +28,32 @@ for (const b of bar.querySelectorAll('button:not(#projects)')) {
 }
 
 // Passe d'un projet à l'autre sans toucher au PC.
+const project = document.getElementById('project');
+const saved = () => { try { return JSON.parse(localStorage.getItem('folders')) || []; } catch { return []; } };
+
+function projectRow(p) {
+  const row = document.createElement('div'), open = document.createElement('button');
+  const isCurrent = p.path.toLowerCase() === openFolder()?.toLowerCase();
+  open.textContent = p.name;
+  if (isCurrent) open.setAttribute('aria-current', 'true');
+  open.addEventListener('click', () => {
+    picker.close();
+    if (isCurrent) return;
+    bar.hidden = true;
+    ide.src = `/?${new URLSearchParams({ folder: p.path })}`;
+  });
+  row.append(open);
+  if (p.mine && !isCurrent) {
+    const remove = document.createElement('button');
+    remove.textContent = '×';
+    remove.className = 'remove';
+    remove.setAttribute('aria-label', `Retirer ${p.name} de la liste`);
+    remove.addEventListener('click', () => { localStorage.setItem('folders', JSON.stringify(saved().filter((f) => f !== p.path))); row.remove(); });
+    row.append(remove);
+  }
+  return row;
+}
+
 const picker = document.getElementById('picker');
 document.getElementById('projects').addEventListener('click', async () => {
   let projects;
@@ -36,22 +62,12 @@ document.getElementById('projects').addEventListener('click', async () => {
     if (r.status === 403) return location.replace('/idecast/login');
     projects = await r.json();
   } catch { return say('Connexion perdue. Vérifie que le PC est allumé et que VS Code est ouvert.'); }
-  const current = openFolder()?.toLowerCase();
-  document.getElementById('list').replaceChildren(...projects.map((p) => {
-    const b = document.createElement('button');
-    b.textContent = p.name;
-    if (p.path.toLowerCase() === current) b.setAttribute('aria-current', 'true');
-    b.addEventListener('click', () => {
-      picker.close();
-      if (p.path.toLowerCase() === current) return;
-      bar.hidden = true;
-      ide.src = `/?${new URLSearchParams({ folder: p.path })}`;
-    });
-    return b;
-  }));
-  if (!projects.length) document.getElementById('list').textContent = 'Aucun projet trouvé. Choisis le dossier de tes projets sur le PC : réglage « idecast.projectsFolder ».';
+  const known = new Set(projects.map((p) => p.path.toLowerCase()));
+  const added = saved().filter((path) => !known.has(path.toLowerCase())).map((path) => ({ path, name: path.split('/').filter(Boolean).pop() || path, mine: true }));
+  document.getElementById('list').replaceChildren(...[...projects, ...added].map(projectRow));
   picker.showModal();
 });
+document.getElementById('other').addEventListener('click', () => { picker.close(); act('folder'); });
 
 const visible = (part) => ide.contentDocument?.getElementById(`workbench.parts.${part}`)?.getBoundingClientRect().width > 0;
 
@@ -64,6 +80,8 @@ function sync() {
   try { doc = ide.contentDocument; } catch { return; }
   if (!doc?.getElementById('workbench.parts.editor')) return;
   bar.hidden = false;
+  const name = (openFolder() || '').split('/').filter(Boolean).pop() || 'Choisir un projet';
+  if (project.textContent !== name) project.textContent = name;
   let mode = 'code';
   const side = visible('sidebar'), claude = claudeShown(doc, side);
   if (side) mode = claude ? 'claude' : 'files';
@@ -76,6 +94,22 @@ function sync() {
   }
 }
 setInterval(sync, 250);
+
+// IdeCast a redémarré sur le PC (mise à jour, par exemple) : la page se recharge pour ne pas rester ancienne.
+let startId;
+async function checkStart() {
+  if (document.hidden) return;
+  try {
+    const r = await fetch('/idecast/start', { cache: 'no-store', signal: AbortSignal.timeout(6000) });
+    if (!r.ok) return;
+    const id = await r.json();
+    if (startId && id !== startId) location.reload();
+    startId = id;
+  } catch {}
+}
+checkStart();
+setInterval(checkStart, 15000);
+document.addEventListener('visibilitychange', checkStart);
 setInterval(() => { if (bar.hidden) say('VS Code met du temps à répondre. Vérifie que le PC est allumé et qu’IdeCast y est démarré.'); }, 20000);
 navigator.serviceWorker?.register('/idecast/sw.js').catch(() => {});
 
@@ -89,6 +123,12 @@ addEventListener('resize', () => {
 
 // Rouvre le dernier dossier utilisé sur ce téléphone.
 ide.addEventListener('load', () => {
-  try { if (ide.contentWindow.location.pathname === '/') localStorage.setItem('last', ide.contentWindow.location.search); } catch {}
+  try {
+    if (ide.contentWindow.location.pathname !== '/') return;
+    localStorage.setItem('last', ide.contentWindow.location.search);
+    // Un dossier ouvert une fois reste proposé dans « Projets ».
+    const folder = openFolder();
+    if (folder) localStorage.setItem('folders', JSON.stringify([folder, ...saved().filter((f) => f.toLowerCase() !== folder.toLowerCase())].slice(0, 20)));
+  } catch {}
 });
 ide.src = `/${localStorage.getItem('last') || ''}`;

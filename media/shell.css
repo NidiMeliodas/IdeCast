@@ -22,3 +22,10 @@ body.keyboard nav { display: none; }
 #picker button{display:block;width:100%;min-height:3rem;margin:.4rem 0;padding:.6rem 1rem;text-align:left;font:inherit;color:inherit;background:#2f333e;border:0;border-radius:.6rem;overflow-wrap:anywhere}
 #picker button[aria-current]{background:#5b5ff5;color:#fff}
 #picker form button{text-align:center;background:none}
+#list > div{display:flex;gap:.4rem}
+#picker .remove{width:3rem;flex:none;text-align:center}
+#picker #other{background:none;border:1px solid #4a4f5e}
+#projects{display:flex;align-items:center;gap:.4rem;width:100%;height:40px;padding:0 12px;color:#c9cede;border-bottom:1px solid #2b2f3a}
+#projects svg{width:18px;height:18px;flex:none}
+#project{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+body.keyboard #projects{display:none}

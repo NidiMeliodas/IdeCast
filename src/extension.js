@@ -124,7 +124,7 @@ async function start(context, { quiet = false } = {}) {
       gateway = await startGateway({
         port: vscode.workspace.getConfiguration('idecast').get('port'), codeTunnel, dataDir: DATA, token,
         mediaDir: path.join(context.extensionPath, 'media'), folder: vscode.workspace.workspaceFolders?.[0]?.uri.path,
-        projects: () => listProjects(vscode.workspace.getConfiguration('idecast').get('projectsFolder'), (vscode.workspace.workspaceFolders || []).filter((f) => f.uri.scheme === 'file').map((f) => f.uri.path)),
+        projects: () => listProjects(vscode.workspace.getConfiguration('idecast').get('projectsFolder'), (vscode.workspace.workspaceFolders || []).filter((f) => f.uri.scheme === 'file').map((f) => f.uri.path), (t) => output.appendLine(t)),
         log: (t) => output.appendLine(t.replace(/tkn=[\w-]+/g, 'tkn=…')),
         onExit: () => { vscode.window.showWarningMessage("Le VS Code du téléphone s'est arrêté. IdeCast va le relancer dans une minute."); stop(); },
       });

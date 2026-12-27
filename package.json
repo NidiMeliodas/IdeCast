@@ -2,7 +2,7 @@
   "name": "idecast",
   "displayName": "IdeCast",
   "description": "Un VS Code séparé et adapté au téléphone, avec les fichiers et les extensions de ton PC.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "publisher": "nidi",
   "private": true,
   "license": "MIT",

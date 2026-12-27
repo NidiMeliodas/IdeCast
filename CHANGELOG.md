@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 0.1.4 (27 décembre 2026)
+
+- La liste des projets ne se limite plus au projet ouvert quand VS Code ne connaît pas encore le nouveau réglage, après une mise à jour.
+- Le nom du projet est affiché sur tous les écrans, et ouvre la liste des projets.
+- « Ajouter un autre dossier » ajoute n'importe quel dossier du PC à la liste.
+- La page du téléphone se recharge toute seule quand IdeCast redémarre, par exemple après une mise à jour.
+
 ## 0.1.3 (27 décembre 2026)
 
 - Liste des projets sur le téléphone, pour passer de l'un à l'autre sans toucher au PC.

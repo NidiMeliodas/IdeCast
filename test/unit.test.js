@@ -94,6 +94,8 @@ test('propose les dossiers de projets et ceux ouverts, sans doublon', () => {
   fs.writeFileSync(path.join(root, 'note.txt'), '');
   assert.deepEqual(listProjects(root, [path.join(root, 'site-web'), '/ailleurs/IdeCast']).map((p) => p.name), ['IdeCast', 'Mon API', 'site-web']);
   assert.deepEqual(listProjects(path.join(root, 'absent')), []);
+  // Réglage inutilisable : les voisins du projet ouvert restent proposés.
+  assert.deepEqual(listProjects(path.join(root, 'absent'), [urlPath(path.join(root, 'site-web'))]).map((p) => p.name), ['Mon API', 'site-web']);
   assert.equal(urlPath('C:\\Users\\n\\Mon API'), '/c:/Users/n/Mon API');
   fs.rmSync(root, { recursive: true });
 });

@@ -58,7 +58,7 @@ const ACTIONS = {
   sessions: openSessions,
   newClaude: () => claudeMissing() || run(CLOSE.side, CLOSE.panel, CLOSE.aux, 'claude-vscode.primaryEditor.open'),
   closeTab: () => run('workbench.action.closeActiveEditor'),
-  folder: () => run('workbench.action.files.openFolder'),
+  folder: () => { run('workbench.action.files.openFolder'); },
   type: (text) => { if (text) vscode.window.activeTerminal?.sendText(text, false); },
 };
 

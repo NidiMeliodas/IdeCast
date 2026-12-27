@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#15171c">
+<title>IdeCast</title><style>body{background:#15171c;color:#e8eaf0;font:17px/1.5 system-ui,sans-serif;max-width:26rem;margin:0 auto;padding:18dvh 1.5rem 2rem}h1{font-size:1.4rem;margin:0 0 1rem}ol{padding-left:1.3rem}li{margin:.6rem 0}button{font:inherit;color:#fff;background:#5b5ff5;border:0;border-radius:.7rem;padding:.8rem 1.4rem;margin-top:.6rem}#state{color:#a4a9b8}</style></head>
+<body><h1>Ton PC ne répond pas</h1>
+<ol><li>Le PC est allumé, pas en veille, et VS Code est ouvert.</li>
+<li>En bas à droite de VS Code, « IdeCast » est affiché. S'il indique « arrêté », clique dessus.</li>
+<li>Tailscale est connecté sur le PC et sur ce téléphone. Un autre VPN sur le téléphone le coupe.</li></ol>
+<button id="retry">Réessayer</button><p id="state" role="status">Nouvel essai automatique…</p>
+<script>
+const state = document.getElementById('state');
+async function retry() {
+  try {
+    const r = await fetch('/idecast/login.js', { cache: 'no-store', signal: AbortSignal.timeout(6000) });
+    if (r.ok) return location.replace('/idecast/');
+  } catch {}
+  state.textContent = `Toujours pas de réponse à ${new Date().toLocaleTimeString('fr')}. Nouvel essai automatique…`;
+  setTimeout(retry, 4000);
+}
+document.getElementById('retry').onclick = () => location.replace('/idecast/');
+setTimeout(retry, 2000);
+</script></body></html>

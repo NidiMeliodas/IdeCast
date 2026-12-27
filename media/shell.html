@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#15171c">
+<title>IdeCast</title>
+<link rel="manifest" href="/idecast/manifest.json" crossorigin="use-credentials">
+<link rel="icon" href="/idecast/icon.svg">
+<link rel="stylesheet" href="/idecast/shell.css">
+</head>
+<body>
+<iframe id="ide" title="VS Code" allow="clipboard-read; clipboard-write; microphone"></iframe>
+<p id="notice" role="status" hidden></p>
+<dialog id="picker" aria-labelledby="picker-title"><h2 id="picker-title">Projets</h2><div id="list"></div><p>Changer de projet peut interrompre une réponse de Claude en cours sur le téléphone.</p><form method="dialog"><button>Fermer</button></form></dialog>
+<div id="bar" hidden>
+  <div class="tools" data-for="files">
+    <button id="projects">Projets</button><button data-do="files">Fichiers</button><button data-do="search">Rechercher</button><button data-do="git">Git</button><button data-do="extensions">Extensions</button><button data-do="folder">Changer de dossier</button>
+  </div>
+  <div class="tools" data-for="code">
+    <button data-do="tabs">Onglets</button><button data-do="open">Ouvrir</button><button data-do="save">Enregistrer</button><button data-do="undo">Annuler</button><button data-do="redo">Rétablir</button><button data-do="closeTab">Fermer</button><button data-do="commands">Commandes</button>
+  </div>
+  <div class="tools" data-for="claude">
+    <button data-do="sessions">Conversations</button><button data-do="newClaude">Nouvelle</button><button data-do="tabs">Onglets</button><button data-do="commands">Commandes</button>
+  </div>
+  <div class="tools" data-for="terminal">
+    <button data-type="esc">Échap</button><button data-type="tab">Tab</button><button data-type="up" aria-label="Haut">↑</button><button data-type="down" aria-label="Bas">↓</button><button data-type="left" aria-label="Gauche">←</button><button data-type="right" aria-label="Droite">→</button><button data-type="ctrlc">Ctrl+C</button><button data-type="backtab">Maj+Tab</button><button data-do="newTerminal">Nouveau</button>
+  </div>
+  <nav>
+    <button data-go="files"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg>Fichiers</button>
+    <button data-go="code"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code</button>
+    <button data-go="claude"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Claude</button>
+    <button data-go="terminal"><svg viewBox="0 0 24 24"><path d="M4 7l5 5-5 5M12 18h8"/></svg>Terminal</button>
+  </nav>
+</div>
+<script src="/idecast/shell.js"></script>
+</body>
+</html>

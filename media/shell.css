@@ -1,0 +1,24 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overscroll-behavior: none; }
+body { display: flex; flex-direction: column; height: 100dvh; background: #15171c; color: #c9cede; font: 14px system-ui, sans-serif; padding-top: env(safe-area-inset-top); }
+iframe { flex: 1; min-height: 0; width: 100%; border: 0; }
+#notice { margin: 0; padding: 10px 14px; background: #5b3b12; color: #ffe7c2; }
+#bar { padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid #2b2f3a; }
+.tools { display: none; gap: 6px; padding: 6px 8px; overflow-x: auto; scrollbar-width: none; }
+body[data-mode="files"] [data-for="files"], body[data-mode="code"] [data-for="code"], body[data-mode="claude"] [data-for="claude"], body[data-mode="terminal"] [data-for="terminal"] { display: flex; }
+button { border: 0; color: inherit; font: inherit; background: none; touch-action: manipulation; }
+.tools button { flex: none; min-width: 44px; height: 40px; padding: 0 14px; border-radius: 10px; background: #262a35; }
+button:active { background: #4a63d8 !important; color: #fff; }
+nav { display: grid; grid-template-columns: repeat(4, 1fr); }
+nav button { height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; }
+nav button[aria-current="page"] { color: #9db0ff; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body.keyboard nav { display: none; }
+#picker{width:min(26rem,calc(100vw - 2rem));max-height:80dvh;box-sizing:border-box;overflow:auto;border:0;border-radius:1rem;padding:1.2rem;background:#22252d;color:#e8eaf0;font:16px/1.4 system-ui,sans-serif}
+#picker::backdrop{background:#000a}
+#picker h2{font-size:1.1rem;margin:0 0 .8rem}
+#picker p{font-size:.85rem;color:#a4a9b8;margin:.8rem 0}
+#picker button{display:block;width:100%;min-height:3rem;margin:.4rem 0;padding:.6rem 1rem;text-align:left;font:inherit;color:inherit;background:#2f333e;border:0;border-radius:.6rem;overflow-wrap:anywhere}
+#picker button[aria-current]{background:#5b5ff5;color:#fff}
+#picker form button{text-align:center;background:none}

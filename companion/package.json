@@ -1,0 +1,12 @@
+{
+  "name": "idecast-companion",
+  "displayName": "IdeCast (téléphone)",
+  "description": "Relie la barre du téléphone aux commandes de VS Code.",
+  "publisher": "nidi",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.90.0" },
+  "extensionKind": ["workspace"],
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "main": "./companion.js"
+}
